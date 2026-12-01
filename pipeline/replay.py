@@ -17,7 +17,6 @@ when it vanishes from the feed for over BREAK_S), so an entry is one trip.
 baseline, stops included) would take to get from the entry's first point to each point,
 along the same track. Off known track, the ghost moves at GHOST_OFF_MS.
 """
-import csv
 import gzip
 import json
 import math
@@ -26,7 +25,7 @@ from collections import defaultdict
 from pathlib import Path
 
 import headways
-from common import BIN_M, DATA_DIR, FLEXITY_IDS, NIGHT_TWIN, WORK_DIR, to_lonlat, to_xy
+from common import BIN_M, FLEXITY_IDS, NIGHT_TWIN, WORK_DIR, read_positions, to_lonlat
 from process_day import Matcher, split_passes
 
 BREAK_S = 300       # silent this long: the car left the feed, so don't draw a line across the gap
@@ -91,10 +90,6 @@ def track_points(shown, keep, pi, seq):
 def build(day, network=None, clean=None):
     """clean: {piece id: [clean-run seconds per slice]} (stats-recent.json); without it the
     ghost runs at GHOST_OFF_MS everywhere."""
-    src = DATA_DIR / f"{day}.csv"
-    opener = open
-    if not src.exists():
-        src, opener = DATA_DIR / f"{day}.csv.gz", gzip.open
     network = network or json.loads((WORK_DIR / "network.json").read_text())
     m = Matcher(network)
     shown = [g.straightened() for g in m.geoms]
@@ -105,15 +100,11 @@ def build(day, network=None, clean=None):
     clean_of = [(clean or {}).get(p["id"]) for p in m.pieces]
 
     pings = defaultdict(dict)  # vehicle -> {vehicle_ts: ((t, x, y, bearing), route, trip)}
-    with opener(src, "rt", newline="") as f:
-        for r in csv.DictReader(f):
-            vid = r["vehicle_id"]
-            if not (vid.isdigit() and int(vid) in FLEXITY_IDS):
-                continue
-            vts = int(r["vehicle_ts"] or r["fetch_ts"])
-            x, y = to_xy(float(r["lon"]), float(r["lat"]))
-            brg = float(r["bearing"]) if r["bearing"] else None
-            pings[vid][vts] = ((vts, x, y, brg), NIGHT_TWIN.get(r["route_id"], r["route_id"]), r["trip_id"])
+    for r, _, vts, x, y, brg in read_positions(day):
+        vid = r["vehicle_id"]
+        if not (vid.isdigit() and int(vid) in FLEXITY_IDS):
+            continue
+        pings[vid][vts] = ((vts, x, y, brg), NIGHT_TWIN.get(r["route_id"], r["route_id"]), r["trip_id"])
 
     start, end = headways.day_bounds(day)
     cars = []

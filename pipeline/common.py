@@ -1,6 +1,9 @@
 """Shared settings and geometry helpers for the delay pipeline (stdlib only)."""
+import csv
+import gzip
 import math
 import os
+import sys
 from datetime import datetime, timedelta
 from pathlib import Path
 
@@ -181,3 +184,31 @@ def slot_of(ts, day):
     if h < 19:
         return "pm"
     return "eve"
+
+
+def read_positions(day):
+    """The day's logged positions as (row, fetch_ts, vehicle_ts, x, y, bearing or None).
+
+    Rows that don't parse are skipped and counted on stderr: a power cut mid-write leaves
+    a run of zero bytes (or a cut-off row) where the unflushed tail was, and one bad row
+    shouldn't stop the night's run.
+    """
+    src, opener = DATA_DIR / f"{day}.csv", open
+    if not src.exists():
+        src, opener = DATA_DIR / f"{day}.csv.gz", gzip.open
+    bad = 0
+    with opener(src, "rt", newline="") as f:
+        for r in csv.DictReader(f):
+            try:
+                ts = int(r["fetch_ts"])
+                vts = int(r["vehicle_ts"] or r["fetch_ts"])
+                x, y = to_xy(float(r["lon"]), float(r["lat"]))
+                brg = float(r["bearing"]) if r["bearing"] else None
+                if None in (r["vehicle_id"], r["route_id"], r["trip_id"]):
+                    raise ValueError("short row")
+            except (ValueError, TypeError, KeyError):
+                bad += 1
+                continue
+            yield r, ts, vts, x, y, brg
+    if bad:
+        print(f"{day}: skipped {bad} unreadable row{'s' if bad != 1 else ''} in {src.name}", file=sys.stderr)

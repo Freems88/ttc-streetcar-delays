@@ -34,7 +34,6 @@ change-offs) and cut out of the pass.
 Usage: process_day.py YYYY-MM-DD [...]   Writes WORK_DIR/agg/<day>.json.gz
 """
 import bisect
-import csv
 import gzip
 import json
 import math
@@ -45,8 +44,8 @@ import fleet
 import headways
 import shortturns
 import signals
-from common import (BIN_M, DATA_DIR, FLEXITY_IDS, NIGHT_TWIN, WORK_DIR, PathGeom,
-                    angle_diff, hour_key, slot_of, to_lonlat, to_xy)
+from common import (BIN_M, FLEXITY_IDS, NIGHT_TWIN, WORK_DIR, PathGeom,
+                    angle_diff, hour_key, read_positions, slot_of, to_lonlat, to_xy)
 
 MATCH_M = 35        # max distance from the track for a ping to count as on it
 BEARING_TOL = 60    # max heading difference from the track direction, degrees
@@ -332,10 +331,6 @@ def slice_times(seq):
 
 
 def process(day, network=None):
-    src = DATA_DIR / f"{day}.csv"
-    opener = open
-    if not src.exists():
-        src, opener = DATA_DIR / f"{day}.csv.gz", gzip.open
     network = network or json.loads((WORK_DIR / "network.json").read_text())
     m = Matcher(network)
 
@@ -346,26 +341,21 @@ def process(day, network=None):
     on_road = defaultdict(set)  # fetch -> {(route, kind, vehicle)}
     route_days = defaultdict(lambda: {"flex_on": 0, "flex_off": 0, "bus": 0})
     first_ts = last_ts = None  # how much of the day was logged
-    with opener(src, "rt", newline="") as f:
-        for r in csv.DictReader(f):
-            ts = int(r["fetch_ts"])
-            fetches.add(ts)
-            first_ts = ts if first_ts is None else min(first_ts, ts)
-            last_ts = ts if last_ts is None else max(last_ts, ts)
-            route = NIGHT_TWIN.get(r["route_id"], r["route_id"])
-            vid = r["vehicle_id"]
-            flexity = vid.isdigit() and int(vid) in FLEXITY_IDS
-            if not flexity:
-                route_days[route]["bus"] += 1
-            vts = int(r["vehicle_ts"] or r["fetch_ts"])
-            x, y = to_xy(float(r["lon"]), float(r["lat"]))
-            brg = float(r["bearing"]) if r["bearing"] else None
-            ping = (vts, x, y, brg)
-            if flexity:
-                runs[(vid, r["trip_id"])][vts] = ping
-            tracks[vid][vts] = (ping, route)
-            on_road[ts].add((route, "car" if flexity else "bus", vid))
-            run_route[(vid, r["trip_id"])] = route
+    for r, ts, vts, x, y, brg in read_positions(day):
+        fetches.add(ts)
+        first_ts = ts if first_ts is None else min(first_ts, ts)
+        last_ts = ts if last_ts is None else max(last_ts, ts)
+        route = NIGHT_TWIN.get(r["route_id"], r["route_id"])
+        vid = r["vehicle_id"]
+        flexity = vid.isdigit() and int(vid) in FLEXITY_IDS
+        if not flexity:
+            route_days[route]["bus"] += 1
+        ping = (vts, x, y, brg)
+        if flexity:
+            runs[(vid, r["trip_id"])][vts] = ping
+        tracks[vid][vts] = (ping, route)
+        on_road[ts].add((route, "car" if flexity else "bus", vid))
+        run_route[(vid, r["trip_id"])] = route
 
     # Route pattern slices, to count how much of its route each run covered ("trip
     # equivalents": a short-turned or partly logged trip counts as a fraction).

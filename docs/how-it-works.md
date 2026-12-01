@@ -491,6 +491,12 @@ cat /mnt/strada/ttc-backup/last-backup.txt   # should be within the hour
   wait was 10.4 min (2.1× scheduled, 34% over 10 min), without it 8.3 (1.7×, 30%), and it was
   the day's longest-wait post. Riders did go without a car, though some may have been sent
   elsewhere during the detour. Handling detours separately is parked.
+- **Power cuts leave junk in the day's file.** If the Pi loses power mid-write, the unflushed
+  tail of the daily CSV comes back as a run of zero bytes stuck to the next row (Nov 30, a
+  tripped breaker at about 10:03: one bad row, about 3 minutes of positions lost). The
+  pipeline's reader (`read_positions` in `common.py`) skips any row that doesn't parse and
+  prints how many it skipped, instead of stopping the nightly run. The raw file is left as it
+  is. A large skip count in the log means something worse than a power cut.
 - **No off-site copy.** The archive is backed up to an SSD on the same Pi (see *Backups*),
   but a fire or theft would take both. An off-site copy is still to do.
 - **Early days.** Clean runs and "usual" comparisons settle after a few weeks of data. The
