@@ -1,0 +1,132 @@
+{
+ "day": "2026-12-04",
+ "when": "Friday, Dec 4",
+ "headline": "Toronto's streetcars lost 909 hours to delays, across all routes.",
+ "items": [
+  {
+   "kind": "segment",
+   "label": "Slowest stretch",
+   "place": "College St eastbound, at McCaul St",
+   "detail": "3 min 7 s lost per streetcar \u00b7 129 trips",
+   "q": {
+    "story": "segment",
+    "piece": "p15",
+    "b0": "156",
+    "b1": "164"
+   },
+   "hash": "w=d1&v=delay&r=506&d=ws",
+   "at": {
+    "from": [
+     -79.39479,
+     43.65893
+    ],
+    "to": [
+     -79.39242,
+     43.65941
+    ],
+    "cars": 129,
+    "total_h": 6.7
+   }
+  },
+  {
+   "kind": "shortturn",
+   "label": "Most trips cut short",
+   "place": "505 Dundas",
+   "detail": "1 in 12 trips sent back before the end of the line",
+   "q": {
+    "story": "shortturn"
+   },
+   "hash": "w=d1&v=wait&r=505&d=ws",
+   "at": {
+    "route": "505"
+   }
+  },
+  {
+   "kind": "signal",
+   "label": "Longest holds at a signal",
+   "place": "Eastbound at Fort York Blvd & Fleet St",
+   "detail": "38% of streetcars waited 90 s or more",
+   "q": {
+    "story": "signal",
+    "tipa": "p6|1918"
+   },
+   "hash": "w=d1&v=signals&c=-79.40684,43.63639,16.0,28,45&r=509,511",
+   "at": {
+    "spot": [
+     -79.406841,
+     43.636392
+    ],
+    "cars": 289,
+    "total_h": 4.85,
+    "dir": [
+     0.00121,
+     -0.00015
+    ]
+   }
+  },
+  {
+   "kind": "fleet",
+   "label": "Streetcars in service",
+   "place": "All streetcar routes",
+   "detail": "98% of scheduled service ran",
+   "q": {
+    "story": "fleet"
+   },
+   "hash": "w=d1"
+  }
+ ],
+ "lost_h": 909,
+ "walk": {
+  "route": "505",
+  "v": "4612",
+  "street": "Dundas St",
+  "a": "Beverley St",
+  "b": "Yonge St",
+  "a_ll": [
+   -79.393961,
+   43.65371
+  ],
+  "b_ll": [
+   -79.38119,
+   43.65619
+  ],
+  "tA": 42225,
+  "tB": 43268,
+  "m": 1076,
+  "ride_s": 1043,
+  "walk_s": 861,
+  "kmh": 4.5,
+  "n": 37,
+  "of": 165,
+  "net": {
+   "trips": 133,
+   "of": 2355,
+   "routes": [
+    [
+     "505",
+     66
+    ],
+    [
+     "506",
+     39
+    ],
+    [
+     "501",
+     8
+    ],
+    [
+     "511",
+     8
+    ],
+    [
+     "504",
+     7
+    ],
+    [
+     "510",
+     5
+    ]
+   ]
+  }
+ }
+}
