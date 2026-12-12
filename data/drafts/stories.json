@@ -1,0 +1,136 @@
+{
+ "day": "2026-12-11",
+ "when": "Friday, Dec 11",
+ "headline": "Toronto's streetcars lost 902 hours to delays, across all routes.",
+ "items": [
+  {
+   "kind": "segment",
+   "label": "Slowest stretch",
+   "place": "College St eastbound, at McCaul St",
+   "detail": "2 min 29 s lost per streetcar \u00b7 140 trips",
+   "q": {
+    "story": "segment",
+    "piece": "p15",
+    "b0": "156",
+    "b1": "164"
+   },
+   "hash": "w=d1&v=delay&r=506&d=ws",
+   "at": {
+    "from": [
+     -79.39479,
+     43.65893
+    ],
+    "to": [
+     -79.39242,
+     43.65941
+    ],
+    "cars": 140,
+    "total_h": 5.8
+   }
+  },
+  {
+   "kind": "shortturn",
+   "label": "Most trips cut short",
+   "place": "501 Queen",
+   "detail": "1 in 18 trips sent back before the end of the line",
+   "q": {
+    "story": "shortturn"
+   },
+   "hash": "w=d1&v=wait&r=501&d=en",
+   "at": {
+    "route": "501"
+   }
+  },
+  {
+   "kind": "signal",
+   "label": "Longest holds at a signal",
+   "place": "Westbound at Strachan Ave & Fleet St",
+   "detail": "1 in 2 streetcars waited 90 s or more",
+   "q": {
+    "story": "signal",
+    "tipa": "p7|0571"
+   },
+   "hash": "w=d1&v=signals&c=-79.40963,43.63625,16.0,28,45&r=509,511",
+   "at": {
+    "spot": [
+     -79.409631,
+     43.636255
+    ],
+    "cars": 288,
+    "total_h": 5.94,
+    "dir": [
+     -0.00124,
+     -8e-05
+    ]
+   }
+  },
+  {
+   "kind": "fleet",
+   "label": "Streetcars in service",
+   "place": "All streetcar routes",
+   "detail": "99% of scheduled service ran",
+   "q": {
+    "story": "fleet"
+   },
+   "hash": "w=d1"
+  }
+ ],
+ "lost_h": 902,
+ "walk": {
+  "route": "506",
+  "v": "4451",
+  "street": "College St",
+  "a": "Augusta Ave",
+  "b": "University Ave (Queen's Park Station",
+  "a_ll": [
+   -79.403252,
+   43.65724
+  ],
+  "b_ll": [
+   -79.390773,
+   43.659697
+  ],
+  "tA": 56688,
+  "tB": 57725,
+  "m": 1043,
+  "ride_s": 1037,
+  "walk_s": 834,
+  "kmh": 4.5,
+  "n": 17,
+  "of": 95,
+  "net": {
+   "trips": 55,
+   "of": 2363,
+   "routes": [
+    [
+     "506",
+     19
+    ],
+    [
+     "505",
+     18
+    ],
+    [
+     "501",
+     9
+    ],
+    [
+     "511",
+     4
+    ],
+    [
+     "504",
+     2
+    ],
+    [
+     "510",
+     2
+    ],
+    [
+     "512",
+     1
+    ]
+   ]
+  }
+ }
+}
