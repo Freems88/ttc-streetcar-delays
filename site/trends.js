@@ -65,7 +65,7 @@
   const min1 = (v) => `${v.toFixed(1)} min`;
   const CHARTS = [
     {id: "delay", title: "Time lost to delays", unit: "min",
-      sub: "Minutes a typical end-to-end trip loses beyond the clean run (both directions averaged).",
+      sub: "Minutes a typical end-to-end trip loses beyond the clean run (both directions averaged), on the track the route ran on most days shown.",
       fmt: min1, series: (r) => [{vals: T.routes[r].delay?.[state.band]}]},
     {id: "sig", title: "Signals", opts: true,
       sub: () => (state.sig === "sig"
@@ -185,9 +185,10 @@
       } else {
         svg += `<path d="${path(pts)}" fill="none" stroke="${c}" stroke-width="1.8"${dash}/>`;
       }
-      // Days with a temporary TTC service change on this route (a detour): a hollow ring.
-      const changed = T.changes?.[ln.r] || {};
-      svg += pts.map((p, k) => (!p ? "" : changed[T.days[xi[k]]]
+      // Days with a temporary TTC service change on this route (a detour), or (delay) that
+      // measured only part of the route's usual track: a hollow ring.
+      const changed = T.changes?.[ln.r] || {}, part = def.id === "delay" ? T.partial?.[ln.r] || {} : {};
+      svg += pts.map((p, k) => (!p ? "" : changed[T.days[xi[k]]] || part[T.days[xi[k]]]
         ? `<circle class="changed" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.6" fill="var(--surface)" stroke="${c}" stroke-width="1.8"/>`
         : `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${smooth ? 1.8 : 2.8}" fill="${c}"${smooth ? ` opacity="0.6"` : ""}/>`)).join("");
     }
@@ -268,7 +269,8 @@
     const day = T.days[xi[k]], w = T.weather?.[day];
     const rows = lines.filter((l) => l.vals[k] != null).sort((a, b) => b.vals[k] - a.vals[k]).map((l) =>
       `<div class="row"><span><span class="sw" style="background:${colorOf(l.r)}"></span>${nameOf(l.r)}${l.label ? ` <span class="dim">${l.label}</span>` : ""}` +
-      `${T.changes?.[l.r]?.[day] ? ` <span class="dim">◌ detour</span>` : ""}</span><b>${def.fmt(l.vals[k])}</b></div>`).join("");
+      `${T.changes?.[l.r]?.[day] ? ` <span class="dim">◌ detour</span>` : ""}` +
+      `${def.id === "delay" && T.partial?.[l.r]?.[day] ? ` <span class="dim">◌ measured on ${pct(T.partial[l.r][day])} of its usual track</span>` : ""}</span><b>${def.fmt(l.vals[k])}</b></div>`).join("");
     const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;");
     const notes = [...new Set(lines.map((l) => l.r))].filter((r) => T.changes?.[r]?.[day])
       .map((r) => `<div class="dim tr-change">◌ ${esc(nameOf(r))}: ${esc(T.changes[r][day][0].slice(0, 90))}</div>`).join("");

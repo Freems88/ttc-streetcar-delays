@@ -215,9 +215,29 @@ per signal (priority signals and the rest, the TSP check), excess wait, short tu
 service, for all day or the AM/PM peaks. Every day is measured against **today's** baseline (the
 90-day clean runs and signal approaches) and the whole series is rebuilt each night, so days
 compare fairly but recent values can shift a little while the baseline settles. A dashed line
-marks each new TTC schedule. Excess wait counts every vehicle (riders take whatever comes), so
-a route-day run mostly by buses, like a full bus replacement, is left out of it rather than
-charted as streetcar service. Toronto's daily weather (Environment Canada, station Toronto City)
+marks each new TTC schedule. Excess wait counts every vehicle (riders take whatever comes); a
+stop-day served mostly by replacement buses is already left out stop by stop (see *Waits*), so
+a route with buses on part of it keeps its streetcar stops. Where buses run alongside streetcars
+(the 509 between Bathurst and Spadina from 22 Nov 2026) they count too, and that can show more
+service than scheduled.
+
+Delay is measured on each route's **usual track**: the slices of its observed patterns (where
+cars ran over the last 3 days) that had data on at least two-thirds of the days the route ran
+in the window. Every day is measured on that same stretch, so when a route's end changes for
+weeks (the 510 turning back at Queens Quay loop instead of Union from 22 Nov 2026), days before
+and after compare like for like. A day measured on under half of it is left out; one under
+90% (a short detour, a gap in the log) is scaled up from what it did measure and drawn as a
+hollow ring, with the share in the tooltip. The usual track can change as days enter and leave
+the window, which moves a route's whole delay line at once: the 506 ran off Carlton St until
+3 Dec 2026, so Carlton is left out until it has been run on two-thirds of the days in the
+window (about mid-February), when the 506's line steps up and the days before 3 Dec become
+hollow rings. Before 18 Dec 2026 a day's delay was scaled up to the whole observed pattern
+from whatever share it measured (half needed): the 506 read about 4 min higher, with Carlton
+counted (and scaled up from a trip that didn't run there before 3 Dec), while the 509 and 510
+barely moved,
+since their observed patterns already left out Queens Quay East.
+
+Toronto's daily weather (Environment Canada, station Toronto City)
 runs along the top. The station only reports melted-down (liquid-equivalent) precipitation, which
 the page never shows: days that stayed at or below about freezing count as snow, with depth
 **estimated** from the water and the day's mean temperature (US National Weather Service
@@ -429,7 +449,9 @@ these rather than case by case.
    alert. Old data isn't wrong, but it's labelled as old.
 4. **A long closure starts a fresh record.** If a stretch has no streetcars for 14 or more
    logged days and service then resumes, only data from after the reopening counts. Track
-   that's been rebuilt is never averaged with how it was before.
+   that's been rebuilt is never averaged with how it was before. Service means at least 10
+   passes in a day: a single car crossing a closed stretch (a yard move, like one on Queens
+   Quay East on 16 Dec 2026) doesn't count as reopening and wipe its record.
 5. **The window ages everything else out.** The site offers yesterday and the last 7, 30 and
    90 days (the default). There is deliberately no "all time" view: it would mix seasons,
    construction and track changes into one number. The raw archive is the long-term record,
@@ -573,6 +595,15 @@ grows a lot (more systems), when the SSD becoming primary starts to make sense.
 - **The data rules above** (2 Nov 2026): windows of yesterday / 7 / 30 / 90 days, no all-time
   view, stale track faded, a fresh record after 14+ days closed, routes from the last 3 days.
 - **Bot posts yesterday, not today,** as one thread; no service-change posts.
+- **Trends delay on each route's usual track** (18 Dec 2026), not scaled up from whatever was
+  measured, after the 510/509 turn-backs of 22 Nov raised the question of whether the 510
+  had really slowed. On track common to before and after it had, a little: cars queue to get
+  into Queens Quay loop, now shared by the 510A and 509. The same look found Spadina's waits
+  much steadier (excess wait at Spadina Station to Queen 1.48 to 0.82 min, 1-21 Nov against
+  23 Nov-17 Dec, while other routes got slightly worse), which Trends' route-wide wait
+  understates, because the stops south of King are measured against a schedule that still sends
+  both branches there. The route-level "mostly buses" rule for waits was dropped then too: the
+  stop-level rule already covered it, and it left the 509 with no waits at all.
 - **Turn-ban and transit-priority comparisons** are shown with care: placement isn't random, so
   they describe, they don't prove.
 - **Cars placed at the closest track** (25 Nov 2026). Until then a car carrying on along a

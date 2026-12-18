@@ -54,6 +54,7 @@ MIN_SIGNAL_PASSES = 20  # a signal counts once this many streetcar passes went t
 TIMELINE_DAYS = 90
 OBSERVED_DAYS = 3         # route patterns follow where cars actually ran over this many days
 FRESH_GAP_DAYS = 14       # no streetcars for this many logged days, then service: a fresh record
+FRESH_MIN_PASSES = 10     # passes a slice needs in a day to count as having service again
 STALE_DAYS = 3            # the page fades track with no streetcars for this many days
 OBSERVED_SHARE = 0.3      # a slice is on the route if this share of its runs went through it
 MIN_OBSERVED_RUNS = 30
@@ -806,13 +807,17 @@ def main():
                 if sl in cut:
                     day_cut.add(sl)
                     continue
+                last_seen.setdefault(sl, k)
+                # A car or two passing a closed stretch (a yard move) isn't service: it
+                # mustn't count as the line reopening and wipe its record from before.
+                if sum(c.get(b, 0) for c in slots.values()) < FRESH_MIN_PASSES:
+                    continue
                 newer = last_active.get(sl)
                 if newer is not None and newer - i - 1 >= FRESH_GAP_DAYS:
                     cut.add(sl)
                     day_cut.add(sl)
                     continue
                 last_active[sl] = i
-                last_seen.setdefault(sl, k)
         for w, st in starts.items():
             if k >= st:
                 accs[w].add(d, lt, day_cut)
