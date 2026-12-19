@@ -140,6 +140,19 @@
       return {svg: `<svg viewBox="0 0 ${W} 60"><text class="empty" x="${ML}" y="34">` +
         `${def.allDay && state.band !== "all" ? "All day only: switch time of day to All day." : "No data for this selection yet."}</text></svg>`, lines};
     }
+    // One odd day (a detour, a storm) shouldn't flatten every other line: with enough days,
+    // the axis fits the typical range (5th to 95th percentile of the daily values, and the
+    // 7-day averages) plus some room, and days beyond it are drawn as arrows at the edge.
+    const smooth = n >= 10;
+    const daily = lines.flatMap((l) => l.vals.filter((v) => v != null)).sort((a, b) => a - b);
+    if (smooth && daily.length >= 20) {
+      const q = (f) => daily[Math.round(f * (daily.length - 1))];
+      let tLo = q(0.05), tHi = q(0.95);
+      for (const l of lines) for (const v of rolling(l.vals)) if (v != null) { tLo = Math.min(tLo, v); tHi = Math.max(tHi, v); }
+      const pad = 0.3 * Math.max(tHi - tLo, 1e-9);
+      lo = Math.max(lo, tLo - pad);
+      hi = Math.min(hi, tHi + pad);
+    }
     // Round tick steps (1, 2, 5 x a power of ten); fleet charts sit around 100%.
     let y0 = def.ref ? Math.min(0.9, lo) : Math.min(0, lo), y1 = def.ref ? Math.max(1.1, hi) : Math.max(hi, 1e-9);
     const tick = niceStep((y1 - y0) / 4);
@@ -172,10 +185,10 @@
       }
     }
     // Series: daily dots, joined; with plenty of days, a 7-day average on top.
-    const smooth = n >= 10;
+    const marks = [];
     for (const ln of lines) {
       const c = colorOf(ln.r);
-      const pts = ln.vals.map((v, k) => (v == null ? null : [X(k), Y(v)]));
+      const pts = ln.vals.map((v, k) => (v == null ? null : [X(k), Y(Math.min(y1, Math.max(y0, v)))]));
       const path = (ps) => ps.reduce((d, p, k) => d + (p ? `${!ps[k - 1] ? "M" : "L"}${p[0].toFixed(1)},${p[1].toFixed(1)}` : ""), "");
       const dash = ln.dashed ? ` stroke-dasharray="5 4"` : "";
       if (smooth) {
@@ -188,10 +201,20 @@
       // Days with a temporary TTC service change on this route (a detour), or (delay) that
       // measured only part of the route's usual track: a hollow ring.
       const changed = T.changes?.[ln.r] || {}, part = def.id === "delay" ? T.partial?.[ln.r] || {} : {};
-      svg += pts.map((p, k) => (!p ? "" : changed[T.days[xi[k]]] || part[T.days[xi[k]]]
+      const odd = (k) => changed[T.days[xi[k]]] || part[T.days[xi[k]]];
+      // Off the scale: an arrow at the edge (hollow on a detour day) with the day's value.
+      ln.vals.forEach((v, k) => {
+        if (v == null || (v <= y1 && v >= y0)) return;
+        const up = v > y1, x = X(k), y = up ? MT : H - MB, s = up ? 1 : -1;
+        marks.push(`<path class="off" d="M${x.toFixed(1)},${y} l-4.5,${7 * s} h9 z" ` +
+          (odd(k) ? `fill="var(--surface)" stroke="${c}" stroke-width="1.6"` : `fill="${c}"`) + `/>` +
+          `<text class="off" x="${(x + 7).toFixed(1)}" y="${y + (up ? 8 : -1)}" style="fill:${c}">${def.fmt(v).replace(/ (min|s)$/, "")}</text>`);
+      });
+      svg += pts.map((p, k) => (!p || ln.vals[k] > y1 || ln.vals[k] < y0 ? "" : odd(k)
         ? `<circle class="changed" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.6" fill="var(--surface)" stroke="${c}" stroke-width="1.8"/>`
         : `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${smooth ? 1.8 : 2.8}" fill="${c}"${smooth ? ` opacity="0.6"` : ""}/>`)).join("");
     }
+    svg += marks.join("");
     svg += `<line class="cross" x1="0" x2="0" y1="${MT}" y2="${H - MB}" visibility="hidden"/>`;
     return {svg: svg + `</svg>`, lines};
   }

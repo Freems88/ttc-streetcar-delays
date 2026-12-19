@@ -237,6 +237,13 @@ counted (and scaled up from a trip that didn't run there before 3 Dec), while th
 barely moved,
 since their observed patterns already left out Queens Quay East.
 
+So that one odd day (a detour, a storm) doesn't flatten every other line, each chart's axis
+fits the typical range once it shows 10 days or more: the 5th to 95th percentile of all the
+daily values and every 7-day average, plus 30% of that range on each side. A day beyond it is
+drawn as an arrow at the chart's edge with its value beside it (hollow on a service-change
+day), and the tooltip shows it as usual. Before 18 Dec 2026 the axis ran to the highest day,
+so one 507 detour day (21 min extra wait) squeezed every route into the bottom fifth.
+
 Toronto's daily weather (Environment Canada, station Toronto City)
 runs along the top. The station only reports melted-down (liquid-equivalent) precipitation, which
 the page never shows: days that stayed at or below about freezing count as snow, with depth
