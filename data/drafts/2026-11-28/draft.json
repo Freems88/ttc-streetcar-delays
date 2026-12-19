@@ -1,0 +1,110 @@
+{
+ "day": "2026-11-28",
+ "partial": false,
+ "generated": 1795944605,
+ "normal_days": 31,
+ "have_normal": true,
+ "positions": 323836,
+ "posts": [
+  {
+   "kind": "summary",
+   "text": "Saturday, Nov 28: Toronto's streetcars lost 879 hours to delays, across all routes.\n\nSlowest for its length: 510 Spadina southbound. A typical 3.7 km trip lost 12 min (usually 9).\nSmoothest: 507 Long Branch eastbound, 10 min over 7.8 km (usually 11).\n\n#TTC #TransitSky #DataViz\n\nhttps://stuckin.to/",
+   "chars": 277
+  },
+  {
+   "kind": "segment",
+   "text": "Saturday's slowest spot: Southbound on Spadina Ave, between Queen St W and Adelaide St W.\nThe average streetcar lost 2 min 41 s here (usually 1 min 37 s). Across 244 trips, that adds up to 10.9 hours.\nThe biggest share was at the Queen St W light, which has transit priority.",
+   "alt": "3D map of Spadina Ave around Queen St West, rotated to Toronto's street grid. Delay is drawn as a coloured ridge above the track, rising where streetcars lose time; the southbound stretch between Queen St W and Adelaide St W is highlighted, adding up to about 2 min 41 s lost per streetcar.",
+   "shot": {
+    "shot": "1",
+    "win": "yesterday",
+    "piece": "p9",
+    "b0": 85,
+    "b1": 96,
+    "title": "Spadina Ave southbound, between Queen St W and Adelaide St W",
+    "sub": "Saturday, Nov 28: 2 min 41 s lost per streetcar \u00b7 244 trips"
+   },
+   "chars": 275,
+   "image": "segment.png"
+  },
+  {
+   "kind": "shortturn",
+   "text": "Most short-turned, Saturday, Nov 28: 501 Queen. 1 in 15 trips (23) were sent back before the end of the line, most after Queen St East at Kingston Rd (eastbound, 13), instead of going on to Neville Park.\n\nAcross all routes, 5% of trips were short-turned.",
+   "alt": "Map of the 501 Queen route in the waits view: a column at each stop, taller and darker where riders waited longer than scheduled, and yellow warning signs where cars were short-turned. A tooltip on the busiest spot, after Queen St East at Kingston Rd, gives how many eastbound cars were sent back there instead of going on to Neville Park.",
+   "shot": {
+    "clean": "1",
+    "theme": "light",
+    "fit": "1",
+    "tips": "1"
+   },
+   "hash": "w=d1&v=wait&r=501&d=en",
+   "size": [
+    960,
+    720
+   ],
+   "scale": 1.25,
+   "chars": 254,
+   "image": "shortturn.png"
+  },
+  {
+   "kind": "signal",
+   "text": "Most held at a signal, Saturday, Nov 28: westbound at Strachan Ave & Fleet St.\n\n40% of streetcars waited 90 s or more beyond a clean approach, about a full signal cycle, despite transit priority.\nAbout 278 streetcars came through.",
+   "alt": "Map of the streets around Strachan Ave & Fleet St, with arrows for each direction of streetcar travel into each signal, coloured by how often streetcars were held 90 seconds or more. A tooltip for the westbound approach reads 40% held 90 s+, with a histogram of extra time through the approach.",
+   "shot": {
+    "clean": "1",
+    "theme": "light",
+    "tipa": "p7|0571"
+   },
+   "hash": "w=d1&v=signals&c=-79.40963,43.63625,16.0,28,45",
+   "size": [
+    960,
+    720
+   ],
+   "scale": 1.25,
+   "chars": 230,
+   "image": "signal.png"
+  },
+  {
+   "kind": "fleet",
+   "text": "Saturday, Nov 28: at the busiest moment (12:50 pm), 146 streetcars were in service, against 148 scheduled.\nOverall, 98% of scheduled streetcar service ran, and buses ran 1,098 hours on streetcar routes.",
+   "alt": "Line chart of streetcars in service through Saturday, Nov 28, every 10 minutes from 4 am, against the TTC's schedule (dashed). The busiest moment was 146 streetcars at 12:50 pm, against 148 scheduled; over the day 98% of scheduled streetcar hours ran.",
+   "shot": {
+    "clean": "1",
+    "theme": "light",
+    "fleet": "1",
+    "title": "Streetcars in service, Saturday, Nov 28"
+   },
+   "hash": "w=d1",
+   "size": [
+    960,
+    500
+   ],
+   "scale": 1.25,
+   "chars": 202,
+   "image": "fleet.png"
+  },
+  {
+   "kind": "stopwait",
+   "text": "Longest extra wait at a stop, Saturday, Nov 28: Spadina Ave at Nassau St South Side (510 Spadina southbound).\n\nA car was due about every 6 min, so the average wait should have been about 3. It was 6.8: more than double.\n\nChance of waiting over 10 min: 1 in 8. On schedule: under 1%.",
+   "alt": "Map of the streets around Spadina Ave at Nassau St South Side in the waits view, a column at each stop. A tooltip for the stop reads a 6.8 minute average wait, 3.9 more than on schedule, with a 13% chance of waiting over 10 minutes against 0% on schedule, and a chart of the spread of gaps between cars.",
+   "shot": {
+    "clean": "1",
+    "theme": "light",
+    "tip": "6892"
+   },
+   "hash": "w=d1&v=wait&r=510&d=ws&c=-79.39908,43.65539,15.20,28,50",
+   "size": [
+    960,
+    720
+   ],
+   "scale": 1.25,
+   "chars": 282,
+   "image": "stopwait.png"
+  },
+  {
+   "kind": "service",
+   "text": "Service changes, Saturday, Nov 28:\n\u2022 501 Queen, partly by bus: No service near Lake Shore Blvd West at Kipling\u2026\n\u2022 504 King, partly by bus: Delays between Broadview Station at Bay 7 and\u2026\n\u2022 506 Carlton, partly by bus: Detour via Spadina Ave, King St W and Church\u2026\n+1 more on the map",
+   "chars": 280
+  }
+ ]
+}
