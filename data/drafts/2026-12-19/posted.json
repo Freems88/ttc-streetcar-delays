@@ -1,0 +1,18 @@
+{
+ "done": [
+  "summary",
+  "segment",
+  "shortturn",
+  "signal",
+  "fleet",
+  "stopwait"
+ ],
+ "root": {
+  "uri": "at://did:plc:h7k3jadwyj4n57maqoocuv4w/app.bsky.feed.post/3n542iei26u2c",
+  "cid": "bafyreigypi4pswbx7ypuocqzt7u6eypmlv75hzlynnkdnvpapjyd6ngdxq"
+ },
+ "last": {
+  "uri": "at://did:plc:h7k3jadwyj4n57maqoocuv4w/app.bsky.feed.post/3n552dnehek2u",
+  "cid": "bafyreian5mrtwhdxa6wshtlecjzxgl4y2xf42rzs6mk5v27bphwaluohcq"
+ }
+}

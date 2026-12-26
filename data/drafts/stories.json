@@ -1,0 +1,124 @@
+{
+ "day": "2026-12-25",
+ "when": "Friday, Dec 25",
+ "headline": "Toronto's streetcars lost 573 hours to delays, across all routes.",
+ "items": [
+  {
+   "kind": "segment",
+   "label": "Slowest stretch",
+   "place": "Dundas St West northbound, approaching Bloor St W",
+   "detail": "77 s lost per streetcar \u00b7 310 trips",
+   "q": {
+    "story": "segment",
+    "piece": "p1",
+    "b0": "420",
+    "b1": "427"
+   },
+   "hash": "w=d1&v=delay&r=504,505&d=ws",
+   "at": {
+    "from": [
+     -79.45205,
+     43.655
+    ],
+    "to": [
+     -79.45242,
+     43.65656
+    ],
+    "cars": 310,
+    "total_h": 6.6
+   }
+  },
+  {
+   "kind": "shortturn",
+   "label": "Most trips cut short",
+   "place": "506 Carlton",
+   "detail": "1 in 13 trips sent back before the end of the line",
+   "q": {
+    "story": "shortturn"
+   },
+   "hash": "w=d1&v=wait&r=506&d=ws",
+   "at": {
+    "route": "506"
+   }
+  },
+  {
+   "kind": "signal",
+   "label": "Longest holds at a signal",
+   "place": "Westbound at Strachan Ave & Fleet St",
+   "detail": "1 in 4 streetcars waited 90 s or more",
+   "q": {
+    "story": "signal",
+    "tipa": "p7|0571"
+   },
+   "hash": "w=d1&v=signals&c=-79.40963,43.63625,16.0,28,45&r=509,511",
+   "at": {
+    "spot": [
+     -79.409631,
+     43.636255
+    ],
+    "cars": 270,
+    "total_h": 4.11,
+    "dir": [
+     -0.00124,
+     -8e-05
+    ]
+   }
+  },
+  {
+   "kind": "fleet",
+   "label": "Streetcars in service",
+   "place": "All streetcar routes",
+   "detail": "100% of scheduled service ran",
+   "q": {
+    "story": "fleet"
+   },
+   "hash": "w=d1"
+  }
+ ],
+ "lost_h": 573,
+ "walk": {
+  "route": "501",
+  "v": "4575",
+  "street": "Queen St",
+  "a": "Sorauren Ave",
+  "b": "Parkside Dr",
+  "a_ll": [
+   -79.440785,
+   43.639824
+  ],
+  "b_ll": [
+   -79.454176,
+   43.639746
+  ],
+  "tA": 63456,
+  "tB": 64386,
+  "m": 1126,
+  "ride_s": 930,
+  "walk_s": 900,
+  "kmh": 4.5,
+  "n": 5,
+  "of": 90,
+  "net": {
+   "trips": 27,
+   "of": 1847,
+   "routes": [
+    [
+     "501",
+     15
+    ],
+    [
+     "504",
+     6
+    ],
+    [
+     "506",
+     5
+    ],
+    [
+     "507",
+     1
+    ]
+   ]
+  }
+ }
+}
