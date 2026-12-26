@@ -237,6 +237,20 @@ counted (and scaled up from a trip that didn't run there before 3 Dec), while th
 barely moved,
 since their observed patterns already left out Queens Quay East.
 
+The signal charts compare each route on its **usual signals**: the approaches (without a stop)
+measured, with at least 20 passes, on 80% of the days the route ran in the window. Each keeps a
+fixed weight, its share of the route's passes over the window, and one not measured on a day
+counts at its own window average; a day with under half the weight measured is left out, and one
+under 90% is a hollow ring. So the line moves when holds change, not when the route passes
+different signals. Before 26 Dec 2026 every pass at any signal was pooled: when the 509 turned back
+at Spadina (22 Nov to 18 Dec 2026) the Queens Quay signals, which rarely hold streetcars, left its
+average and its priority line jumped from 8% to 20% held 90 s+, then fell to 6% when they came
+back. On its usual signals it was about 19% throughout and 10 to 14% from 19 Dec. The level is
+therefore that of the usual signals, not of every signal the route passes today. The share is 80%
+rather than the delay's two-thirds so that Queens Quay doesn't join (and blank the turn-back days)
+while those weeks still fill much of the window; when it does join, around the end of February, the
+509's whole line steps down at once.
+
 So that one odd day (a detour, a storm) doesn't flatten every other line, each chart's axis
 fits the typical range once it shows 10 days or more: the 5th to 95th percentile of all the
 daily values and every 7-day average, plus 30% of that range on each side. A day beyond it is

@@ -16,7 +16,9 @@ Measures, per route:
          (needs half) and listed in "partial" so the page can mark it.
   sig    average seconds a streetcar loses per signal it approaches, beyond that approach's
          clean time; and held, the share held 90 s+. Approaches with a stop in them are left
-         out (boarding time would count as signal delay). Split by transit priority: "tsp",
+         out (boarding time would count as signal delay). Every day is measured on the same
+         signals in the same proportions (_signals), so a branch turning back early doesn't
+         move the line just by dropping signals. Split by transit priority: "tsp",
          "notsp", "any". The two splits are different signals, so compare each with itself
          over time rather than with each other.
   ewt    excess wait at stops, minutes (as the waits view, over all the route's stops)
@@ -33,6 +35,9 @@ REGULAR_SHARE = 2 / 3  # a slice is on a pattern's usual track if measured on th
 PARTIAL_SHARE = 0.9   # a route-day measuring less of its usual track than this is marked
 HELD_S = 90
 MIN_APPROACH = 20     # signal passes a route needs in a band for its held share to count
+MIN_SIGNAL_DAY = 20   # passes in a day for a signal approach to count as measured (not a few yard moves)
+MIN_SIGNAL_BAND = 5   # and in the band itself
+SIGNAL_SHARE = 0.8    # a signal is one of a route's usual ones if measured on this share of its days
 MIN_HEADWAYS = 20
 FLEET_BUCKET_S = 600  # fleet.py buckets, from 04:00
 
@@ -84,14 +89,14 @@ def day_rows(d, network, clean, approaches, on_route=None):
                 lost_by[(pat["id"], band)] = lost
     out["_lost"] = lost_by
 
-    # Held at signals, by transit priority.
+    # Held at signals: each approach's counts, kept raw for build() like the delay above.
+    sig = {}
     zones = d.get("zones", {})
     for band in BANDS:
         hours = _hours(band, weekend)
         if hours is None:
             continue
-        tally = {}  # (route, split) -> [held, passes]
-        for a in approaches:
+        for ai, a in enumerate(approaches):
             if a["stop_in_zone"]:
                 continue
             hist = zones.get(f"{a['piece']}|{a['px']}")
@@ -105,18 +110,9 @@ def day_rows(d, network, clean, approaches, on_route=None):
                     extra += n * max(0.0, lost)
                     if lost >= HELD_S:
                         held += n
-            if not passes:
-                continue
-            for route in a["routes"]:
-                for split in ("any", "tsp" if a["tsp"] else "notsp"):
-                    t = tally.setdefault((route, split), [0, 0, 0.0])
-                    t[0] += held
-                    t[1] += passes
-                    t[2] += extra
-        for (route, split), (held, passes, extra) in tally.items():
-            if passes >= MIN_APPROACH:
-                put(route, "held", f"{split}-{band}", _r(held / passes, 3))
-                put(route, "sig", f"{split}-{band}", _r(extra / passes, 1))
+            if passes:
+                sig[(ai, band)] = (held, extra, passes)
+    out["_sig"] = sig
 
     # Excess wait at stops. Waits count every vehicle (riders take whatever comes); a stop-day
     # run mostly by replacement buses is already left out per stop (headways.MIN_CAR_SHARE),
@@ -206,14 +202,67 @@ def _delay(days_lost, patterns):
     return vals, partial
 
 
+def _signals(days_sig, approaches):
+    """Per-day "held" and "sig" per route, from day_rows' raw counts per approach, on each
+    route's usual signals: those measured on SIGNAL_SHARE of the days the route ran. Each
+    signal keeps a fixed weight (its share of the route's passes over the window), and one not
+    measured that day counts at its own window average, so neither a signal dropping out nor a
+    change in how many cars reach it moves the line. A day needs half the weight measured.
+    Returns ({route: {measure: {key: [value per day]}}}, {route: {day index: share}})."""
+    by_route = {}
+    for ai, a in enumerate(approaches):
+        if not a["stop_in_zone"]:
+            for route in a["routes"]:
+                by_route.setdefault(route, []).append(ai)
+    measured = [{ai for (ai, band), t in d.items() if band == "all" and t[2] >= MIN_SIGNAL_DAY} for d in days_sig]
+    tot = {}  # (approach, band) -> window totals (held, extra, passes)
+    for d in days_sig:
+        for k, t in d.items():
+            tot[k] = [x + y for x, y in zip(tot.get(k, (0, 0, 0)), t)]
+    vals, partial = {}, {}
+    for route, ais in by_route.items():
+        ran = [m for m in measured if m.intersection(ais)]
+        usual = [ai for ai in ais if ran and sum(ai in m for m in ran) >= SIGNAL_SHARE * len(ran)]
+        for split in ("any", "tsp", "notsp"):
+            core = [ai for ai in usual if split == "any" or bool(approaches[ai]["tsp"]) == (split == "tsp")]
+            for band in BANDS:
+                use = [(ai, tot[(ai, band)]) for ai in core if (ai, band) in tot]
+                weight = sum(t[2] for _, t in use)
+                if not weight:
+                    continue
+                for i, d in enumerate(days_sig):
+                    held = extra = 0.0
+                    seen = passes = 0
+                    for ai, t in use:
+                        x = d.get((ai, band))
+                        if ai in measured[i] and x and x[2] >= MIN_SIGNAL_BAND:
+                            seen += t[2]
+                            passes += x[2]
+                        else:
+                            x = t
+                        held += t[2] * x[0] / x[2]
+                        extra += t[2] * x[1] / x[2]
+                    share = seen / weight
+                    if share < MIN_COVERAGE or passes < MIN_APPROACH:
+                        continue
+                    for m, v in (("held", _r(held / weight, 3)), ("sig", _r(extra / weight, 1))):
+                        vals.setdefault(route, {}).setdefault(m, {}).setdefault(
+                            f"{split}-{band}", [None] * len(days_sig))[i] = v
+                    if split == "any" and band == "all" and share < PARTIAL_SHARE:
+                        partial.setdefault(route, {})[i] = round(share, 2)
+    return vals, partial
+
+
 def build(days, load, network, clean, approaches, on_route=None):
     """days: sorted day strings; load(day) -> that day's processed results.
     Returns {"days": [...], "routes": {route: {measure: {key: [value per day]}}},
-    "partial": {route: {day: share of the usual track measured}}}."""
-    series, days_lost = {}, []
+    "partial": {route: {day: share of the usual track measured}},
+    "partial_sig": the same for the usual signals}."""
+    series, days_lost, days_sig = {}, [], []
     for i, day in enumerate(days):
         rows = day_rows(load(day), network, clean, approaches, on_route)
         days_lost.append(rows.pop("_lost"))
+        days_sig.append(rows.pop("_sig"))
         for route, measures in rows.items():
             for m, vals in measures.items():
                 for k, v in vals.items():
@@ -221,5 +270,9 @@ def build(days, load, network, clean, approaches, on_route=None):
     delay, partial = _delay(days_lost, network.get("patterns", []))
     for route, bands in delay.items():
         series.setdefault(route, {})["delay"] = bands
+    held, partial_sig = _signals(days_sig, approaches)
+    for route, measures in held.items():
+        series.setdefault(route, {}).update(measures)
     return {"days": days, "routes": series,
-            "partial": {r: {days[i]: sh for i, sh in p.items()} for r, p in partial.items()}}
+            "partial": {r: {days[i]: sh for i, sh in p.items()} for r, p in partial.items()},
+            "partial_sig": {r: {days[i]: sh for i, sh in p.items()} for r, p in partial_sig.items()}}
