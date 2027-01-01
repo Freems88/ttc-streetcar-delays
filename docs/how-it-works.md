@@ -105,6 +105,12 @@ Each slice is labelled using the City's traffic signal list: near a **stop**, ap
 **signal**, **both**, or **elsewhere**. That's what the "where the time is lost" breakdown and
 the transit-priority comparison use. Tunnel signals (cars pass underneath) are excluded by hand.
 
+A **stop** here is a passenger stop: one whose stop code is the number on its pole. The TTC's
+schedule also lists a few internal timing points with letter codes, and those are ignored
+(`network.internal_point`). On 31 Dec 2026 one of them, `S_FLST` at the Strachan Ave light on
+Fleet St, was briefly taken for a stop, which hid that approach (one of the most held) from the
+signal rankings and lowered the 509 and 511 signal lines on Trends for a day.
+
 ### Which track belongs to which route
 **Observed, not scheduled** (since 2 Nov 2026). The schedule's route shapes can be wrong for
 weeks: in November 2026 they had the 501 via Gerrard and the 504 via Queen West, diversions not

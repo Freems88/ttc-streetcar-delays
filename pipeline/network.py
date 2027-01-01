@@ -152,6 +152,24 @@ def in_effect(zips):
 
 
 TRACK_VERSION = 2  # 2: replacement-bus shapes count as track too
+STOPS_VERSION = 2  # 2: internal timing points aren't stops
+
+
+def internal_point(stop):
+    """A timing point in the TTC's schedule that isn't a passenger stop: its stop code is
+    letters (S_FLST, "FLEET ST. AT STRACHAN AVE.") where a stop has the number on its pole."""
+    code = (stop.get("stop_code") or "").strip()
+    return bool(code) and not code.isdigit()
+
+
+def drop_internal_points(net, zips):
+    """Take internal timing points already saved as stops back out of the network."""
+    internal = {s["stop_id"] for z in zips for s in reader(zipfile.ZipFile(z), "stops.txt") if internal_point(s)}
+    for p in net.data["pieces"]:
+        for s in p["stops"]:
+            if s["id"] in internal:
+                print(f"not a stop, removed: {s['name']} ({s['id']}) on {p['id']}", file=sys.stderr)
+        p["stops"] = [s for s in p["stops"] if s["id"] not in internal]
 
 
 def build():
@@ -162,7 +180,11 @@ def build():
         # Walk every saved snapshot again with the wider rule; existing pieces stay as they are.
         net.data["snapshots"] = []
         net.data["track_version"] = TRACK_VERSION
-    if (all(z.name in net.data["snapshots"] for z in zips) and net.data["patterns"]
+    recheck_stops = net.data.get("stops_version", 1) < STOPS_VERSION
+    if recheck_stops:
+        drop_internal_points(net, zips)
+        net.data["stops_version"] = STOPS_VERSION
+    if (not recheck_stops and all(z.name in net.data["snapshots"] for z in zips) and net.data["patterns"]
             and net.data.get("patterns_from") == current.name):
         print("network up to date", file=sys.stderr)
         return
@@ -231,6 +253,8 @@ def attach_stops(net, pts, mapping, rep, stops):
     g_shape_xy = [(x, y) for _, x, y, _ in pts]
     for _, sid, _, _ in rep:
         s = stops[sid]
+        if internal_point(s):
+            continue
         sx, sy = to_xy(float(s["stop_lon"]), float(s["stop_lat"]))
         k = min(range(len(g_shape_xy)), key=lambda i: (g_shape_xy[i][0] - sx) ** 2 + (g_shape_xy[i][1] - sy) ** 2)
         if math.hypot(g_shape_xy[k][0] - sx, g_shape_xy[k][1] - sy) > 40 or mapping[k] is None:
