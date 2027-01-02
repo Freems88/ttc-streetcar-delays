@@ -1,0 +1,16 @@
+{
+ "done": [
+  "summary",
+  "segment",
+  "shortturn",
+  "signal"
+ ],
+ "root": {
+  "uri": "at://did:plc:h7k3jadwyj4n57maqoocuv4w/app.bsky.feed.post/3n4uj3h6iyu2d",
+  "cid": "bafyreicrkfnic3frbkxfruksagwtlxikq544e4nylps2arwxfxukgmssbq"
+ },
+ "last": {
+  "uri": "at://did:plc:h7k3jadwyj4n57maqoocuv4w/app.bsky.feed.post/3n4uy6btsio2w",
+  "cid": "bafyreic2cb2lyoc2xhd5zacnuygbm2b7swn5bb64vr72e5acweou3redwa"
+ }
+}

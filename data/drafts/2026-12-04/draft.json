@@ -1,0 +1,110 @@
+{
+ "day": "2026-12-04",
+ "partial": false,
+ "generated": 1796463005,
+ "normal_days": 37,
+ "have_normal": true,
+ "positions": 289956,
+ "posts": [
+  {
+   "kind": "summary",
+   "text": "Friday, Dec 4: Toronto's streetcars lost 909 hours to delays, across all routes.\n\nSlowest for its length: 509 Harbourfront westbound. A typical 2.6 km trip lost 8 min (usually 7).\nSmoothest: 507 Long Branch westbound, 12 min over 8.0 km (usually 12).\n\n#TTC #TransitSky #DataViz\n\nhttps://stuckin.to/",
+   "chars": 277
+  },
+  {
+   "kind": "segment",
+   "text": "Friday's slowest spot: Eastbound on College St, at McCaul St.\nThe average streetcar lost 3 min 7 s here (usually 43 s). Across 129 trips, that adds up to 6.7 hours.",
+   "alt": "3D map of College St around McCaul St, rotated to Toronto's street grid. Delay is drawn as a coloured ridge above the track, rising where streetcars lose time; the eastbound stretch at McCaul St is highlighted, adding up to about 3 min 7 s lost per streetcar.",
+   "shot": {
+    "shot": "1",
+    "win": "yesterday",
+    "piece": "p15",
+    "b0": 156,
+    "b1": 164,
+    "title": "College St eastbound, at McCaul St",
+    "sub": "Friday, Dec 4: 3 min 7 s lost per streetcar \u00b7 129 trips"
+   },
+   "chars": 164,
+   "image": "segment.png"
+  },
+  {
+   "kind": "shortturn",
+   "text": "Most short-turned, Friday, Dec 4: 505 Dundas. 1 in 12 trips (41) were sent back before the end of the line, most after Dundas St West at Lansdowne Ave (westbound, 37), instead of going on to Dundas West Station.\n\nAcross all routes, 4% of trips were short-turned.",
+   "alt": "Map of the 505 Dundas route in the waits view: a column at each stop, taller and darker where riders waited longer than scheduled, and yellow warning signs where cars were short-turned. A tooltip on the busiest spot, after Dundas St West at Lansdowne Ave, gives how many westbound cars were sent back there instead of going on to Dundas West Station.",
+   "shot": {
+    "clean": "1",
+    "theme": "light",
+    "fit": "1",
+    "tips": "1"
+   },
+   "hash": "w=d1&v=wait&r=505&d=ws",
+   "size": [
+    960,
+    720
+   ],
+   "scale": 1.25,
+   "chars": 262,
+   "image": "shortturn.png"
+  },
+  {
+   "kind": "signal",
+   "text": "Most held at a signal, Friday, Dec 4: eastbound at Fort York Blvd & Fleet St.\n\n38% of streetcars waited 90 s or more beyond a clean approach, about a full signal cycle, despite transit priority.\nAbout 289 streetcars came through.",
+   "alt": "Map of the streets around Fort York Blvd & Fleet St, with arrows for each direction of streetcar travel into each signal, coloured by how often streetcars were held 90 seconds or more. A tooltip for the eastbound approach reads 38% held 90 s+, with a histogram of extra time through the approach.",
+   "shot": {
+    "clean": "1",
+    "theme": "light",
+    "tipa": "p6|1918"
+   },
+   "hash": "w=d1&v=signals&c=-79.40684,43.63639,16.0,28,45",
+   "size": [
+    960,
+    720
+   ],
+   "scale": 1.25,
+   "chars": 229,
+   "image": "signal.png"
+  },
+  {
+   "kind": "fleet",
+   "text": "Friday, Dec 4: at the busiest moment (5:30 pm), 150 streetcars were in service, against 151 scheduled.\nOverall, 98% of scheduled streetcar service ran, and buses ran 1,175 hours on streetcar routes.\nFurthest behind: 505 Dundas, at 92% of its scheduled service.",
+   "alt": "Line chart of streetcars in service through Friday, Dec 4, every 10 minutes from 4 am, against the TTC's schedule (dashed). The busiest moment was 150 streetcars at 5:30 pm, against 151 scheduled; over the day 98% of scheduled streetcar hours ran.",
+   "shot": {
+    "clean": "1",
+    "theme": "light",
+    "fleet": "1",
+    "title": "Streetcars in service, Friday, Dec 4"
+   },
+   "hash": "w=d1",
+   "size": [
+    960,
+    500
+   ],
+   "scale": 1.25,
+   "chars": 260,
+   "image": "fleet.png"
+  },
+  {
+   "kind": "stopwait",
+   "text": "Longest extra wait at a stop, Friday, Dec 4: RONCESVALLES AVE AT FERMANAGH AVE (504 King westbound).\n\nA car was due about every 10 min, so the average wait should have been about 5. It was 11.6: more than double.\n\nTurn up at random and the chance of waiting over 10 min was 38%. On schedule: 2%.",
+   "alt": "Map of the streets around RONCESVALLES AVE AT FERMANAGH AVE in the waits view, a column at each stop. A tooltip for the stop reads a 11.6 minute average wait, 6.7 more than on schedule, with a 38% chance of waiting over 10 minutes against 2% on schedule, and a chart of the spread of gaps between cars.",
+   "shot": {
+    "clean": "1",
+    "theme": "light",
+    "tip": "4930"
+   },
+   "hash": "w=d1&v=wait&r=504&d=ws&c=-79.44892,43.64617,15.20,28,50",
+   "size": [
+    960,
+    720
+   ],
+   "scale": 1.25,
+   "chars": 295,
+   "image": "stopwait.png"
+  },
+  {
+   "kind": "service",
+   "text": "Service changes, Friday, Dec 4:\n\u2022 501 Queen, partly by bus: No service near Lake Shore Blvd West at Kipling\u2026\n\u2022 504 King, partly by bus: No service between Dundas West Station at Bay 4\u2026\n\u2022 506 Carlton, partly by bus: Detour westbound via Parliament St, Dundas St\u2026\n+1 more on the map",
+   "chars": 280
+  }
+ ]
+}
